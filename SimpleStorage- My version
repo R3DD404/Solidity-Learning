@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.30;
+
+contract SimpleStorage{
+
+    uint256[] number; ----> // Stores the user's number
+-------------------------------------------------------------------------------------------------------------------------------------
+    // function to store the number given by user into a array
+
+    function StoreNumber (uint256 _number)public {
+
+            number.push(_number);
+
+    }
+
+--------------------------------------------------------------------------------------------------------------------------------------
+   // function to retrieve number entered by the user, it takes integer input from user to retrieve which index number from the array
+
+    function getNumber(uint256 index) public view returns(uint256){
+
+        require(index < number.length, "Index out of bounds");
+        return number[index];
+    }
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+    // gets the length of the array
+    function getLength() public view returns(uint256){
+
+        return number.length;
+    }
+    
+}
+
